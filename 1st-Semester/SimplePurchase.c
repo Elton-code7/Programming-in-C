@@ -1,3 +1,32 @@
+/*Exercise – Simple Purchase System
+
+Create a program in C language that simulates a purchase in a store.
+
+Product menu
+    1 – T-shirt (R$ 30.00)
+    2 – Pants (R$ 80.00)
+    3 – Sneakers (R$ 120.00)
+
+Data input
+The user must choose a product and enter the desired quantity.
+
+Program rules
+    Use switch-case to identify the chosen product. Use if-else to validate the quantity and apply discounts.
+
+Validation
+    Do not allow a quantity less than or equal to zero. If this occurs, display an error message.
+
+Discount rules
+    Up to 2 units: no discount.
+    From 3 to 5 units: 5% discount.
+    Over 5 units: 10% discount.
+
+Expected output:
+    Display the chosen product, quantity, and total amount with the discount applied.
+    
+Notes:
+    Handle invalid options with default in the switch. The program must run only once, without loops.
+*/
 #include <stdio.h>
 
 int main() {
