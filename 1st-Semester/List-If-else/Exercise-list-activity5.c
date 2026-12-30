@@ -30,7 +30,7 @@ int main(){
 	}
 
 
-	printf("IN ASCENDING ORDER: %d,%d,%d", v1, v2, v3);
+	printf("IN ASCENDING ORDER: %d,%d,%d\n", v1, v2, v3);
 return 0;
 
 }

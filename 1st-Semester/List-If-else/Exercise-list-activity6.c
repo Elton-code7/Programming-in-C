@@ -31,15 +31,11 @@ int main(){
 		case 2: 
 			printf("Male chosen\n");
 		 idealweight = (72.7 * height) - 58;
-			printf("Enter your height:\n");
-			scanf("%f", &height);
- 
 			printf("Ideal weight: %.2f\n", idealweight);		
 			break;
 		default:
 			printf("Invalid option.\n");
-		return 0;
-
+			break;
 	}
  
  return 0;

@@ -23,11 +23,11 @@ int main(){
 	}else if (nsides == 3) {
 		area = (sqrt(3)/4) * side * side;
 		printf("TRIANGLE\n");
-		printf("Area: %.2fcm²", area);
+		printf("Area: %.2fcm²\n", area);
 	}else if (nsides == 4){
 		area = side * side;
 		printf("SQUARE\n");
-		printf("Area: %.2f", area);
+		printf("Area: %.2fcm²\n", area);
 	}else if (nsides == 5){
 		printf("PENTAGON\n");
 	}else {
