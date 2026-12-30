@@ -17,7 +17,7 @@ int main(){
 	printf("------------------------------------\n");
 
 	printf("Enter the quantity:\n");
-	scanf("%d",  quantity);
+	scanf("%d",  &quantity);
 	printf("------------------------------------\n");
 	
 	if (quantity < 12){
