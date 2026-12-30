@@ -1,410 +1,405 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#define Max 250
+#define MAX_SIZE 250
 
 typedef struct {
+    char MedName[MAX_SIZE];
+    char Category[MAX_SIZE];
+    char Manufacturer[MAX_SIZE];
+    int IsGeneric;
+    int Quantity;
+    float Price;
+    int Code;
+} Medication;
 
-    char NomeDoMed[Max];
-    char Categoria[Max];
-    char Fabricante[Max];
-    int Generico;
-    int Quantidade;
-    float Preco;
-    int Codigo;
-
-}Farmacia;
-
-void LimparBuffer(){
-
-    int f;
-    while ((f = getchar()) != '\n' && f != EOF);
+void clearBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
 
-void RemoveBarraN(char texto[]){
-    texto[strcspn(texto, "\n")] = '\0';
+void removeNewline(char text[]) {
+    text[strcspn(text, "\n")] = '\0';
 }
 
-void CadastroMed(Farmacia **medic, int *quant){
-    Farmacia *novo_vet;
+void registerMedication(Medication **meds, int *count) {
+    Medication *new_array;
 
-    novo_vet = realloc(*medic, ((size_t)*quant + 1) * sizeof(Farmacia));
+    new_array = realloc(*meds, ((size_t)*count + 1) * sizeof(Medication));
 
-    if (novo_vet == NULL){
-        printf("ERRO: Memória insuficiente \n");
+    if (new_array == NULL) {
+        printf("ERROR: Insufficient memory\n");
         return;
     }
 
-        *medic = novo_vet;
-        
-        printf("Digite o código:\n");
-            if (scanf("%i", &(*medic)[*quant].Codigo) != 1){
-                printf("Entrada inválida.\n");
-                LimparBuffer();
-                return;
-            }
-            LimparBuffer();
-            for (int i = 0; i < *quant; i++){
-                if ((*medic)[i].Codigo == (*medic)[*quant].Codigo){
-                    printf("Já existe um medicamento com esse código.\n");
-                    return;
-                }
-            }
-        
-        while(1){
-            printf("Digite o nome do medicamento:\n");
-            fgets((*medic)[*quant].NomeDoMed, sizeof((*medic)[*quant].NomeDoMed), stdin);
-            RemoveBarraN((*medic)[*quant].NomeDoMed);
-
-            int temLetra = 0;
-
-            for (int i = 0; (*medic)[*quant].NomeDoMed[i] != '\0'; i++){
-                char caractere = (*medic)[*quant].NomeDoMed[i];
-
-                if ((caractere >= 'A' && caractere <= 'Z') ||
-                    (caractere >= 'a' && caractere <= 'z')){
-                    temLetra = 1;
-                    break;
-                }
-            }
-
-            if (temLetra == 0){
-                printf("Nome inválido.\n");
-                continue;
-            }
-            break;
-        }
-
-        printf("Categoria:\n");
-        fgets((*medic)[*quant].Categoria, sizeof((*medic)[*quant].Categoria), stdin);
-        RemoveBarraN((*medic)[*quant].Categoria);
-
-        printf("Digite o Fabricante:\n");
-        fgets((*medic)[*quant].Fabricante, sizeof((*medic)[*quant].Fabricante), stdin);
-        RemoveBarraN((*medic)[*quant].Fabricante);
-
-        while(1){
-            printf("É Generico\n 1 -> Sim  e  0 -> Não:\n");
-            if(scanf("%i", &(*medic)[*quant].Generico) != 1){
-                printf("Entrada inválida.\n");
-                LimparBuffer();
-                continue;
-            }
-            if ((*medic)[*quant].Generico != 1 && (*medic)[*quant].Generico != 0){
-                printf("Entrada inválida. Digite 1 ou 0.\n");
-                LimparBuffer();
-                continue;
-            }
-            break;
-        }    
-
-        printf("Digite a Quantidade:\n");
-        if (scanf("%i", &(*medic)[*quant].Quantidade) != 1){
-            printf("Entrada inválida.\n");
-            LimparBuffer();
+    *meds = new_array;
+    
+    printf("Enter the code:\n");
+    if (scanf("%i", &(*meds)[*count].Code) != 1) {
+        printf("Invalid input.\n");
+        clearBuffer();
+        return;
+    }
+    clearBuffer();
+    for (int i = 0; i < *count; i++) {
+        if ((*meds)[i].Code == (*meds)[*count].Code) {
+            printf("A medication with this code already exists.\n");
             return;
         }
+    }
+    
+    while (1) {
+        printf("Enter the medication name:\n");
+        fgets((*meds)[*count].MedName, sizeof((*meds)[*count].MedName), stdin);
+        removeNewline((*meds)[*count].MedName);
 
-        printf("Digite o preço do medicamento:\n");
-        if (scanf("%f", &(*medic)[*quant].Preco) != 1){
-            printf("Entrada inválida.\n");
-            LimparBuffer();
-            return;
+        int hasLetter = 0;
+
+        for (int i = 0; (*meds)[*count].MedName[i] != '\0'; i++) {
+            char character = (*meds)[*count].MedName[i];
+
+            if ((character >= 'A' && character <= 'Z') ||
+                (character >= 'a' && character <= 'z')) {
+                hasLetter = 1;
+                break;
+            }
         }
 
-        (*quant)++;
+        if (hasLetter == 0) {
+            printf("Invalid name.\n");
+            continue;
+        }
+        break;
+    }
 
-        printf("Medicamento cadastrado \n");
-}
+    printf("Category:\n");
+    fgets((*meds)[*count].Category, sizeof((*meds)[*count].Category), stdin);
+    removeNewline((*meds)[*count].Category);
 
-void ConsultarMed(Farmacia *medic, int quant){
-    int cod;
+    printf("Enter the manufacturer:\n");
+    fgets((*meds)[*count].Manufacturer, sizeof((*meds)[*count].Manufacturer), stdin);
+    removeNewline((*meds)[*count].Manufacturer);
 
-    printf("Digite o código do medicamento:\n");
-    if (scanf("%i", &cod) != 1){
-        printf("Entrada inválida.\n");
-        LimparBuffer();
+    while (1) {
+        printf("Is it generic?\n 1 -> Yes  and  0 -> No:\n");
+        if (scanf("%i", &(*meds)[*count].IsGeneric) != 1) {
+            printf("Invalid input.\n");
+            clearBuffer();
+            continue;
+        }
+        if ((*meds)[*count].IsGeneric != 1 && (*meds)[*count].IsGeneric != 0) {
+            printf("Invalid input. Enter 1 or 0.\n");
+            clearBuffer();
+            continue;
+        }
+        break;
+    }    
+
+    printf("Enter the quantity:\n");
+    if (scanf("%i", &(*meds)[*count].Quantity) != 1) {
+        printf("Invalid input.\n");
+        clearBuffer();
         return;
     }
 
-    for (int i = 0; i < quant; i++){
-        if (medic[i].Codigo == cod){
-            printf("Código: %i\n", medic[i].Codigo);
-            printf("Nome: %s\n", medic[i].NomeDoMed);
-            printf("Categoria: %s\n", medic[i].Categoria);
-            printf("Fabricante: %s\n", medic[i].Fabricante);
-            printf("Generico: %i\n", medic[i].Generico);
-            printf("Quantidade: %i\n", medic[i].Quantidade);
-            printf("Preço: %.2f\n", medic[i].Preco);
+    printf("Enter the medication price:\n");
+    if (scanf("%f", &(*meds)[*count].Price) != 1) {
+        printf("Invalid input.\n");
+        clearBuffer();
+        return;
+    }
+
+    (*count)++;
+
+    printf("Medication registered.\n");
+}
+
+void searchMedication(Medication *meds, int count) {
+    int code;
+
+    printf("Enter the medication code:\n");
+    if (scanf("%i", &code) != 1) {
+        printf("Invalid input.\n");
+        clearBuffer();
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+        if (meds[i].Code == code) {
+            printf("Code: %i\n", meds[i].Code);
+            printf("Name: %s\n", meds[i].MedName);
+            printf("Category: %s\n", meds[i].Category);
+            printf("Manufacturer: %s\n", meds[i].Manufacturer);
+            printf("Generic: %i\n", meds[i].IsGeneric);
+            printf("Quantity: %i\n", meds[i].Quantity);
+            printf("Price: %.2f\n", meds[i].Price);
             return;
         }
     }
 
-    printf("Medicamento não encontrado \n");
+    printf("Medication not found.\n");
 }
 
-void EditarMed(Farmacia *medic, int quant){
-    int cod;
+void editMedication(Medication *meds, int count) {
+    int code;
 
-    printf("Digite o código do medicamento:\n");
-    if (scanf("%i", &cod) != 1){
-        printf("Entrada inválida.\n");
-        LimparBuffer();
+    printf("Enter the medication code:\n");
+    if (scanf("%i", &code) != 1) {
+        printf("Invalid input.\n");
+        clearBuffer();
         return;
     }
-    LimparBuffer();
+    clearBuffer();
 
-    for (int i = 0; i < quant; i++){
-        if (medic[i].Codigo == cod){
+    for (int i = 0; i < count; i++) {
+        if (meds[i].Code == code) {
             
-            while(1){
-                printf("Digite o novo nome do medicamento:\n");
-                fgets(medic[i].NomeDoMed, sizeof(medic[i].NomeDoMed), stdin);
-                RemoveBarraN(medic[i].NomeDoMed);
+            while (1) {
+                printf("Enter the new medication name:\n");
+                fgets(meds[i].MedName, sizeof(meds[i].MedName), stdin);
+                removeNewline(meds[i].MedName);
 
-                int temLetra = 0;
+                int hasLetter = 0;
 
-                for (int j = 0; medic[i].NomeDoMed[j] != '\0'; j++){
-                    char caractere = medic[i].NomeDoMed[j];
+                for (int j = 0; meds[i].MedName[j] != '\0'; j++) {
+                    char character = meds[i].MedName[j];
 
-                    if ((caractere >= 'A' && caractere <= 'Z') || (caractere >= 'a' && caractere <= 'z')){
-                        temLetra = 1;
+                    if ((character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z')) {
+                        hasLetter = 1;
                         break;
                     }
                 }
 
-                if (temLetra == 0){
-                    printf("Nome inválido.\n");
+                if (hasLetter == 0) {
+                    printf("Invalid name.\n");
                     continue;
                 }
                 break;
             }
 
-            printf("Digite a nova categoria:\n");
-            fgets(medic[i].Categoria, sizeof(medic[i].Categoria), stdin);
-            RemoveBarraN(medic[i].Categoria);
+            printf("Enter the new category:\n");
+            fgets(meds[i].Category, sizeof(meds[i].Category), stdin);
+            removeNewline(meds[i].Category);
 
-            printf("Digite o novo fabricante:\n");
-            fgets(medic[i].Fabricante, sizeof(medic[i].Fabricante), stdin);
-            RemoveBarraN(medic[i].Fabricante);
+            printf("Enter the new manufacturer:\n");
+            fgets(meds[i].Manufacturer, sizeof(meds[i].Manufacturer), stdin);
+            removeNewline(meds[i].Manufacturer);
             
-            while(1){
-                printf("É Generico\n 1 -> Sim  e  0 -> Não:\n");
-                if(scanf("%i", &medic[i].Generico) != 1){
-                    printf("Entrada inválida.\n");
-                    LimparBuffer();
+            while (1) {
+                printf("Is it generic?\n 1 -> Yes  and  0 -> No:\n");
+                if (scanf("%i", &meds[i].IsGeneric) != 1) {
+                    printf("Invalid input.\n");
+                    clearBuffer();
                     continue;
                 }
-                if (medic[i].Generico != 1 && medic[i].Generico != 0){
-                    printf("Entrada inválida. Digite 1 ou 0.\n");
-                    LimparBuffer();
+                if (meds[i].IsGeneric != 1 && meds[i].IsGeneric != 0) {
+                    printf("Invalid input. Enter 1 or 0.\n");
+                    clearBuffer();
                     continue;
                 }
                 break;
             }
 
-            printf("Digite a nova quantidade:\n");
-            if (scanf("%i", &medic[i].Quantidade) != 1){
-                printf("Entrada inválida.\n");
-                LimparBuffer();
+            printf("Enter the new quantity:\n");
+            if (scanf("%i", &meds[i].Quantity) != 1) {
+                printf("Invalid input.\n");
+                clearBuffer();
                 return;
             }
-            printf("Digite o novo valor:\n");
-            if (scanf("%f", &medic[i].Preco) != 1){
-                printf("Entrada inválida.\n");
-                LimparBuffer();
+            printf("Enter the new price:\n");
+            if (scanf("%f", &meds[i].Price) != 1) {
+                printf("Invalid input.\n");
+                clearBuffer();
                 return;
             }
 
-            printf("Medicamento atualizado.\n");
+            printf("Medication updated.\n");
             return;
         }
     }
 
-    printf("Medicamento não encontrado.\n");
+    printf("Medication not found.\n");
 }
-//
-void RemoverMed(Farmacia **medic, int *quant){
-    int cod;
-    while(1){
-        printf("Digite o código do medicamento:\n");
-        if (scanf("%i", &cod) != 1){
-            printf("Entrada inválida.\n");
-            LimparBuffer();
+
+void removeMedication(Medication **meds, int *count) {
+    int code;
+    while (1) {
+        printf("Enter the medication code:\n");
+        if (scanf("%i", &code) != 1) {
+            printf("Invalid input.\n");
+            clearBuffer();
             return;
         }
-        for (int i = 0; i < *quant; i++){
-            if ((cod == (*medic)[i].Codigo)){
+        for (int i = 0; i < *count; i++) {
+            if ((code == (*meds)[i].Code)) {
                 
-                while(1){
-                    printf("Tem certeza que deseja remover este medicamento? (1 - Sim, 0 - Não):\n");
-                    int confirmacao;
-                    scanf("%i", &confirmacao);
-                    if (confirmacao != 1 && confirmacao != 0){
-                        printf("Opção inválida.\n");
-                        LimparBuffer();
+                while (1) {
+                    printf("Are you sure you want to remove this medication? (1 - Yes, 0 - No):\n");
+                    int confirmation;
+                    scanf("%i", &confirmation);
+                    if (confirmation != 1 && confirmation != 0) {
+                        printf("Invalid option.\n");
+                        clearBuffer();
                         continue;
-                    }else if (confirmacao == 1){
+                    } else if (confirmation == 1) {
 
-                        for (int i = 0; i < *quant; i++){
-                            if ((*medic)[i].Codigo == cod){
-                                for (int j = i; j < *quant - 1; j++){
-                                    (*medic)[j] = (*medic)[j + 1];
+                        for (int i = 0; i < *count; i++) {
+                            if ((*meds)[i].Code == code) {
+                                for (int j = i; j < *count - 1; j++) {
+                                    (*meds)[j] = (*meds)[j + 1];
                                 }
-                                (*quant)--;
-                                printf("Medicamento removido.\n");
+                                (*count)--;
+                                printf("Medication removed.\n");
                                 return;
                             }
                         }
-                    }else{
-                        printf("Remoção cancelada.\n");
+                    } else {
+                        printf("Removal canceled.\n");
                         return;
                     }
                 }
             }
         }
         
-
-        printf("Medicamento não encontrado.\n");
-    break;
+        printf("Medication not found.\n");
+        break;
     }
 }
 
-void ExibirTodos(Farmacia *medic, int quant){
-    if (quant == 0){
-        printf("Nenhum medicamento cadastrado.\n");
+void displayAll(Medication *meds, int count) {
+    if (count == 0) {
+        printf("No medications registered.\n");
         return;
     }
-    for (int i = 0; i < quant; i++){
-        printf("Código: %i\n", medic[i].Codigo);
-        printf("Nome: %s\n", medic[i].NomeDoMed);
-        printf("Categoria: %s\n", medic[i].Categoria);
-        printf("Fabricante: %s\n", medic[i].Fabricante);
-        printf("Generico: %i\n", medic[i].Generico);
-        printf("Quantidade: %i\n", medic[i].Quantidade);
-        printf("Preço: %.2f\n", medic[i].Preco);
+    for (int i = 0; i < count; i++) {
+        printf("Code: %i\n", meds[i].Code);
+        printf("Name: %s\n", meds[i].MedName);
+        printf("Category: %s\n", meds[i].Category);
+        printf("Manufacturer: %s\n", meds[i].Manufacturer);
+        printf("Generic: %i\n", meds[i].IsGeneric);
+        printf("Quantity: %i\n", meds[i].Quantity);
+        printf("Price: %.2f\n", meds[i].Price);
         printf("------------------------\n");
     }
 }
 
-void salvarArquivo(Farmacia *medic, int quant){
-    FILE *arquivo = fopen("medicamentos.txt", "w");
-    if (arquivo == NULL){
-        printf("Erro ao abrir o arquivo para gravação.\n");
+void saveFile(Medication *meds, int count) {
+    FILE *file = fopen("medications.txt", "w");
+    if (file == NULL) {
+        printf("Error opening file for writing.\n");
         return;
     }
-    for (int i = 0; i < quant; i++){
-        fprintf(arquivo, "Código: %i\n", medic[i].Codigo);
-        fprintf(arquivo, "Nome: %s\n", medic[i].NomeDoMed);
-        fprintf(arquivo, "Categoria: %s\n", medic[i].Categoria);
-        fprintf(arquivo, "Fabricante: %s\n", medic[i].Fabricante);
-        fprintf(arquivo, "Generico: %i\n", medic[i].Generico);
-        fprintf(arquivo, "Quantidade: %i\n", medic[i].Quantidade);
-        fprintf(arquivo, "Preço: %.2f\n", medic[i].Preco);
-        fprintf(arquivo, "------------------------\n");
+    for (int i = 0; i < count; i++) {
+        fprintf(file, "Code: %i\n", meds[i].Code);
+        fprintf(file, "Name: %s\n", meds[i].MedName);
+        fprintf(file, "Category: %s\n", meds[i].Category);
+        fprintf(file, "Manufacturer: %s\n", meds[i].Manufacturer);
+        fprintf(file, "Generic: %i\n", meds[i].IsGeneric);
+        fprintf(file, "Quantity: %i\n", meds[i].Quantity);
+        fprintf(file, "Price: %.2f\n", meds[i].Price);
+        fprintf(file, "------------------------\n");
     }
 
-    fclose(arquivo);
+    fclose(file);
 }
 
-int carregarArquivo(Farmacia **medic, int *quant){
-    FILE *arquivo = fopen("medicamentos.txt", "a+");
-    if (arquivo == NULL){
-        printf("Erro ao abrir o arquivo de medicamentos.\n");
+int loadFile(Medication **meds, int *count) {
+    FILE *file = fopen("medications.txt", "a+");
+    if (file == NULL) {
+        printf("Error opening medications file.\n");
         return 0;
     }
-    rewind(arquivo);
+    rewind(file);
 
-    Farmacia registro;
-    char linha[Max + 30];
-    while (fgets(linha, sizeof(linha), arquivo) != NULL){
-        if (sscanf(linha, "Código: %i", &registro.Codigo) != 1
-            || fscanf(arquivo,
-                "Nome: %249[^\n]\nCategoria: %249[^\n]\nFabricante: %249[^\n]\n"
-                "Generico: %i\nQuantidade: %i\nPreço: %f\n",
-                registro.NomeDoMed, registro.Categoria, registro.Fabricante,
-                &registro.Generico, &registro.Quantidade, &registro.Preco) != 6
-            || fgets(linha, sizeof(linha), arquivo) == NULL
-            || strcmp(linha, "------------------------\n") != 0){
-            printf("Erro no formato do arquivo. Os dados não serão sobrescritos.\n");
-            fclose(arquivo);
+    Medication record;
+    char line[MAX_SIZE + 30];
+    while (fgets(line, sizeof(line), file) != NULL) {
+        if (sscanf(line, "Code: %i", &record.Code) != 1
+            || fscanf(file,
+                "Name: %249[^\n]\nCategory: %249[^\n]\nManufacturer: %249[^\n]\n"
+                "Generic: %i\nQuantity: %i\nPrice: %f\n",
+                record.MedName, record.Category, record.Manufacturer,
+                &record.IsGeneric, &record.Quantity, &record.Price) != 6
+            || fgets(line, sizeof(line), file) == NULL
+            || strcmp(line, "------------------------\n") != 0) {
+            printf("File format error. Data will not be overwritten.\n");
+            fclose(file);
             return 0;
         }
 
-        Farmacia *novo_vet = realloc(*medic, ((size_t)*quant + 1) * sizeof(Farmacia));
-        if (novo_vet == NULL){
-            printf("ERRO: Memória insuficiente\n");
-            fclose(arquivo);
+        Medication *new_array = realloc(*meds, ((size_t)*count + 1) * sizeof(Medication));
+        if (new_array == NULL) {
+            printf("ERROR: Insufficient memory\n");
+            fclose(file);
             return 0;
         }
-        *medic = novo_vet;
-        (*medic)[*quant] = registro;
-        (*quant)++;
+        *meds = new_array;
+        (*meds)[*count] = record;
+        (*count)++;
     }
 
-    int sucesso = !ferror(arquivo);
-    fclose(arquivo);
-    return sucesso;
+    int success = !ferror(file);
+    fclose(file);
+    return success;
 }
 
-int main(){
-    Farmacia *medic = NULL;
+int main() {
+    Medication *meds = NULL;
 
-    int quant = 0, opcao = -1;
+    int count = 0, option = -1;
 
-    if (!carregarArquivo(&medic, &quant)){
-        free(medic);
+    if (!loadFile(&meds, &count)) {
+        free(meds);
         return 1;
     }
 
-    do{
-        printf("1 - Cadastrar\n");
-        printf("2 - Editar\n");
-        printf("3 - Remover\n");
-        printf("4 - Consultar\n");
-        printf("5 - Exibir Todos\n");
-        printf("0 - Sair\n");
-        printf("Escolha uma opção:\n");
-        scanf("%i", &opcao);
+    do {
+        printf("1 - Register\n");
+        printf("2 - Edit\n");
+        printf("3 - Remove\n");
+        printf("4 - Search\n");
+        printf("5 - Display All\n");
+        printf("0 - Exit\n");
+        printf("Choose an option:\n");
+        scanf("%i", &option);
          
-        LimparBuffer();
+        clearBuffer();
 
-        switch(opcao){
-
+        switch (option) {
             case 1: 
-            CadastroMed(&medic, &quant); 
-            salvarArquivo(medic, quant); 
-            break;
+                registerMedication(&meds, &count); 
+                saveFile(meds, count); 
+                break;
 
             case 2: 
-            EditarMed(medic, quant); 
-            salvarArquivo(medic, quant); 
-            break;
+                editMedication(meds, count); 
+                saveFile(meds, count); 
+                break;
 
             case 3: 
-            RemoverMed(&medic, &quant); 
-            salvarArquivo(medic, quant); 
-            break;
+                removeMedication(&meds, &count); 
+                saveFile(meds, count); 
+                break;
 
             case 4: 
-            ConsultarMed(medic, quant); 
-            break;
+                searchMedication(meds, count); 
+                break;
 
             case 5: 
-            ExibirTodos(medic, quant); 
-            break;
+                displayAll(meds, count); 
+                break;
 
             case 0: 
-            printf("Saindo do layout\n"); 
-            break;
+                printf("Exiting the system\n"); 
+                break;
 
             default: 
-            printf("Opção inválida\n"); 
-            break;
+                printf("Invalid option\n"); 
+                break;
         }
-    }while(opcao != 0);
+    } while (option != 0);
 
-    free(medic);
+    free(meds);
 
     return 0;
 }
