@@ -99,9 +99,6 @@ gcc -Wall -Wextra -std=c11 FinalProjectProgI.c -o pharmacy
 
 `medications.txt` is created in the folder where you run the program.
 
-### Author
-
-[Elton-code7](https://github.com/Elton-code7)
 
 ---
 
