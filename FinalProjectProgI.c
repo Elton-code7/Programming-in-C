@@ -33,7 +33,7 @@ void registerMedication(Medication **meds, int *count) {
     }
 
     *meds = new_array;
-    
+
     printf("Enter the code:\n");
     if (scanf("%i", &(*meds)[*count].Code) != 1) {
         printf("Invalid input.\n");
@@ -47,7 +47,7 @@ void registerMedication(Medication **meds, int *count) {
             return;
         }
     }
-    
+
     while (1) {
         printf("Enter the medication name:\n");
         fgets((*meds)[*count].MedName, sizeof((*meds)[*count].MedName), stdin);
@@ -93,7 +93,7 @@ void registerMedication(Medication **meds, int *count) {
             continue;
         }
         break;
-    }    
+    }
 
     printf("Enter the quantity:\n");
     if (scanf("%i", &(*meds)[*count].Quantity) != 1) {
@@ -153,7 +153,7 @@ void editMedication(Medication *meds, int count) {
 
     for (int i = 0; i < count; i++) {
         if (meds[i].Code == code) {
-            
+
             while (1) {
                 printf("Enter the new medication name:\n");
                 fgets(meds[i].MedName, sizeof(meds[i].MedName), stdin);
@@ -184,7 +184,7 @@ void editMedication(Medication *meds, int count) {
             printf("Enter the new manufacturer:\n");
             fgets(meds[i].Manufacturer, sizeof(meds[i].Manufacturer), stdin);
             removeNewline(meds[i].Manufacturer);
-            
+
             while (1) {
                 printf("Is it generic?\n 1 -> Yes  and  0 -> No:\n");
                 if (scanf("%i", &meds[i].IsGeneric) != 1) {
@@ -232,7 +232,7 @@ void removeMedication(Medication **meds, int *count) {
         }
         for (int i = 0; i < *count; i++) {
             if ((code == (*meds)[i].Code)) {
-                
+
                 while (1) {
                     printf("Are you sure you want to remove this medication? (1 - Yes, 0 - No):\n");
                     int confirmation;
@@ -260,7 +260,7 @@ void removeMedication(Medication **meds, int *count) {
                 }
             }
         }
-        
+
         printf("Medication not found.\n");
         break;
     }
